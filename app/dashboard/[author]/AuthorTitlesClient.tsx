@@ -1,72 +1,71 @@
 "use client";
 
-import { useAuthorTitles } from "@/hooks/useAuthorTitles";
+import { useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { useAuthorTitles } from "@/hooks/useAuthorTitles";
+import { GustHeading } from "@/components/gust-heading";
 import { PoetryLoader } from "@/components/poetry-loader";
+import { StateMessage } from "@/components/state-message";
+import { gustOnScroll, useMotion } from "@/lib/gsap";
 
 export default function AuthorTitlesClient({ author }: { author: string }) {
   const { data: titles = [], isLoading, error } = useAuthorTitles(author);
-  const searchParams = useSearchParams();
-  const query = searchParams.get("q")?.toLowerCase() ?? "";
 
   if (isLoading) return <PoetryLoader />;
   if (error)
     return (
-      <div className="flex items-center justify-center min-h-[40vh] text-destructive text-xs font-mono">
-        {(error as Error).message}
-      </div>
+      <StateMessage title="These poems couldn’t be reached." hint={error.message} />
     );
+  return <TitleList author={author} titles={titles} />;
+}
 
-  const filteredTitles = titles.filter((title) =>
-    title.toLowerCase().includes(query),
+function TitleList({ author, titles }: { author: string; titles: string[] }) {
+  const root = useRef<HTMLDivElement>(null);
+  const query = useSearchParams().get("q")?.toLowerCase() ?? "";
+  const matches = titles.filter((title) => title.toLowerCase().includes(query));
+
+  useMotion(
+    () => {
+      if (!query) gustOnScroll(".gust");
+    },
+    root,
+    [query],
   );
 
   return (
-    <div className="p-6 md:p-10 max-w-3xl">
-      {/* Author header */}
-      <div className="mb-8">
-        <p className="text-[9px] tracking-[0.22em] uppercase text-muted-foreground/40 font-mono mb-2">
-          poet
-        </p>
-        <h1 className="font-serif italic text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
+    <div ref={root} className="px-6 py-10 md:px-12 md:py-14">
+      <div className="mb-12">
+        <GustHeading className="max-w-[12ch] text-[clamp(3rem,8vw,6.5rem)] leading-[0.98] font-medium tracking-[-0.03em] italic">
           {author}
-        </h1>
-        {filteredTitles.length > 0 && (
-          <p className="text-[9px] tracking-[0.22em] uppercase text-muted-foreground/40 font-mono mt-3">
-            {filteredTitles.length} poems
-          </p>
-        )}
+        </GustHeading>
+        <p className="mt-5 text-lg text-muted-foreground">
+          {matches.length} {matches.length === 1 ? "poem" : "poems"}
+        </p>
       </div>
 
-      <div className="h-px w-full bg-border/50 mb-8" />
-
-      {filteredTitles.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center gap-2">
-          <p className="font-serif italic text-muted-foreground">
-            No poems found.
-          </p>
-          <p className="text-[10px] text-muted-foreground/40 tracking-wider font-mono uppercase">
-            Try a different search.
-          </p>
-        </div>
+      {matches.length === 0 ? (
+        <StateMessage title="No poems found." hint="Try a different search." />
       ) : (
-        <div className="space-y-0">
-          {filteredTitles.map((title, index) => (
-            <Link
-              key={index}
-              href={`/dashboard/${encodeURIComponent(author)}/${encodeURIComponent(title)}`}
-              className="group flex items-baseline justify-between gap-4 py-3 border-b border-border/25 hover:border-border/55 transition-colors duration-200"
-            >
-              <span className="font-sans italic text-foreground/70 group-hover:text-foreground transition-colors duration-200 text-[0.925rem] leading-snug">
-                {title}
-              </span>
-              <span className="text-[9px] font-mono tracking-[0.18em] uppercase text-muted-foreground/25 group-hover:text-muted-foreground/55 transition-colors duration-200 shrink-0">
-                read →
-              </span>
-            </Link>
+        <ul className="max-w-4xl border-t">
+          {matches.map((title, index) => (
+            <li key={`${title}-${index}`} className="gust border-b">
+              <Link
+                href={`/dashboard/${encodeURIComponent(author)}/${encodeURIComponent(title)}`}
+                className="group relative flex items-center justify-between gap-6 py-3.5 after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-bloom after:transition-transform after:duration-500 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
+              >
+                <span className="text-xl leading-snug transition-[translate,color] duration-300 group-hover:translate-x-2 group-hover:text-bloom">
+                  {title}
+                </span>
+                <ArrowRight
+                  className="size-4 shrink-0 -translate-x-3 text-bloom opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                  strokeWidth={1.5}
+                />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

@@ -20,15 +20,15 @@ export default function DashboardLayout({
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-11 shrink-0 items-center border-b border-border/50 sticky top-0 z-10 bg-background/90 backdrop-blur-sm">
+        <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center border-b bg-background">
           <div className="flex justify-between items-center w-full px-4 gap-3">
             <div className="flex items-center gap-2 overflow-hidden min-w-0">
-              <SidebarTrigger className="h-6 w-6 text-muted-foreground/60 hover:text-foreground" />
+              <SidebarTrigger className="size-8 text-muted-foreground hover:text-foreground" />
               <Separator
                 orientation="vertical"
-                className="h-3 shrink-0 opacity-40"
+                className="h-4! shrink-0 max-md:hidden"
               />
-              <div className="hidden sm:block">
+              <div className="hidden min-w-0 md:block">
                 <DynamicBreadcrumb />
               </div>
             </div>
@@ -36,7 +36,7 @@ export default function DashboardLayout({
               <ModeToggle />
               <Suspense
                 fallback={
-                  <div className="w-28 h-7 bg-muted animate-pulse rounded" />
+                  <div className="h-8 w-32 rounded-full border sm:w-44" />
                 }
               >
                 <SearchBar />

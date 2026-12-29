@@ -1,7 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { Feather, Users } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
+import { Moor } from "@/components/moor";
 import {
   Sidebar,
   SidebarContent,
@@ -17,15 +21,17 @@ import {
 const navItems = [{ title: "Poets", url: "/dashboard", icon: Users }];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pathname = usePathname();
+
   return (
     <Sidebar {...props}>
-      <SidebarHeader className="border-b border-sidebar-border py-4 px-4">
+      <SidebarHeader className="px-4 py-5">
         <Link href="/" className="flex items-center gap-2.5 group">
           <Feather
-            className="h-3.5 w-3.5 text-sidebar-foreground/50 group-hover:text-sidebar-foreground transition-colors"
+            className="size-5 text-bloom transition-transform duration-300 group-hover:-rotate-12"
             strokeWidth={1.5}
           />
-          <span className="font-serif italic text-[1.1rem] text-sidebar-foreground tracking-tight leading-none">
+          <span className="font-serif italic text-[1.6rem] text-sidebar-foreground tracking-tight leading-none">
             Bronte
           </span>
         </Link>
@@ -33,15 +39,18 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[9px] tracking-[0.18em] uppercase text-sidebar-foreground/35 font-mono px-2">
+          <SidebarGroupLabel className="px-2 text-sm text-muted-foreground">
             Library
           </SidebarGroupLabel>
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton asChild>
-                  <Link href={item.url} className="gap-2.5 text-sm">
-                    <item.icon className="h-3.5 w-3.5 opacity-50" strokeWidth={1.5} />
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith(item.url)}
+                >
+                  <Link href={item.url} className="gap-2.5 text-base">
+                    <item.icon className="size-4" strokeWidth={1.5} />
                     <span>{item.title}</span>
                   </Link>
                 </SidebarMenuButton>
@@ -50,6 +59,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
+
+      <div className="relative h-56 shrink-0">
+        <Moor layers={["far", "mid", "near"]} scale={1.8} />
+      </div>
 
       <SidebarRail />
     </Sidebar>

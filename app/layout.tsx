@@ -3,6 +3,7 @@ import { Playfair_Display, EB_Garamond, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from "@/providers/providers";
+import { VeilProvider } from "@/components/veil";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const playfair = Playfair_Display({
@@ -38,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         className={`${playfair.variable} ${garamond.variable} ${geistMono.variable} antialiased`}
       >
@@ -49,7 +50,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Providers>
-            <TooltipProvider>{children}</TooltipProvider>
+            <TooltipProvider>
+              <VeilProvider>{children}</VeilProvider>
+            </TooltipProvider>
           </Providers>
         </ThemeProvider>
       </body>
