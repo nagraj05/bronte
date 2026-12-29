@@ -34,7 +34,7 @@ No accounts. No clutter. Just verses.
 | | |
 |---|---|
 | 🖋️ **Editorial design** | Playfair Display headings, EB Garamond body — feels like a real book |
-| 🌗 **Dark / light mode** | Warm parchment light theme, deep midnight ink dark theme |
+| 🌗 **Dark / light mode** | Misty moor with heather by day, gorse under a low moon by night |
 | ⚡ **Fast navigation** | Next.js App Router with React Query caching |
 | 🔍 **Live search** | Filter poets and poems instantly as you type |
 | 📱 **Fully responsive** | Clean layout from mobile to widescreen |
@@ -46,6 +46,7 @@ No accounts. No clutter. Just verses.
 - **Framework** — Next.js 16 (App Router)
 - **Language** — TypeScript 5
 - **Styling** — Tailwind CSS v4 + shadcn/ui
+- **Animation** — GSAP (ScrollTrigger, SplitText, DrawSVG, MotionPath)
 - **Data fetching** — TanStack React Query v5
 - **Fonts** — Playfair Display & EB Garamond (via `next/font`)
 - **Data source** — [PoetryDB](https://poetrydb.org) (public API, no key required)
